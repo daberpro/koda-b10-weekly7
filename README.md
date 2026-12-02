@@ -75,9 +75,24 @@ perbedaan utama antara bash,sh dan shell lain seperti zsh adalah, kelengkapan fi
 
 
 # Prinsip enkripsi pada SSH
+didalam ssh enskripsi dilakukan dengan melalui asymtric key, dimana nantinya server ssh akan membuat sebuah key hosts yang akan di simpan oleh client umumnya kedalam `known_hosts` file, kemudian client akan melakukan pencocokan dari private key milik hosts dengan public key yang diberikan oleh hosts, kemudian ketika pengguna mengakses ssh maka secara default akan menggunakan password authentication, tetapi pengguna atau client juga dapat menggunakan kunci asymetric sendiri yang nantinya akan disimpan disisi server
+
 # Perbedaan antara HTTP dan HTTPS
+http merupakan protokol default untuk web server agar dapat melakukan transfer data yang umumnya merupakan web content, akan tetapi http memiliki 1 kekurangan yakni semua request yang dikirimkan tidak dienskripsi terlebih dahulu, sehingga membuat rentan dibaca oleh orang lain yang memberikan akses ke jaringan, sedangkan htttps merupakan protokol https yang lebuh secure karena proses transfer datanya dilakukan enskripsi menggunakan asymetric keys, mirip seperti ssh
+
 # Docker OCI Compliance Standard
+docker Open Container Initiative, merupakan suatu standard atau spesifikasi yang harus dipenuhi agar dapat mencapai kompatibilitas antar container apps
+
 # Perbedaan antara Container dan VM
+secara garis besar conatiner hanya berjalan diatas OS dengan membuat suatu isolasi seperti vm akan tetapi untuk kernelnya sendiri container apps seperti docker menggunakan kernel bawaan host itu sendiri, sedangkan vm benar - benar memuat kernel OS nya secara penuh dan sangat sulit untuk di control dari luar. selain itu perbedaan utamanya adalah dalam hal manajemen dan kecepatan dalam menjalankan antara container dan VM dimana container jauh lebih cepat karena tidak menginstall penuh OS.
+
 # Definisi dan manfaat dari image layer pada docker
+image layer pada docker merupakan tahapan - tahapam yang akan dieksekusi selama pembuatan image berlangsung, untuk dapat melihat layer ini umumnya didefinisikan langsung didalam file `Dockerfile`, dan setiap layer juga memiliki stage nya sendiri sehingaa layer pada setiap stage hanya dapat beekerja didalam stage nya itu sendiri
+
 # Kegunaan dari penggunaan docker volume dan network beserta contohnya
+docker volume dapat digunakan untuk menghubungkan docker agar memiki persist storage bahkan ketika container nya telah dihapus, selain itu docker volume ini juga dapat di mounting langsung ke host sehingga bisa share file antara host dengan docker container
+
+untuk network sendiri didocker merupakan semacam config untuk virtual network sehingga user dapat mengkustom jaringan yang dapat diakses oleh container
+
 # Definisi dan tujuan dari penggunaan web server dan reverse-proxy
+web server umumnya diguakan untuk menyajikan content web sehingga ketika pengguna mengakses url atau domain yang telahh di atur sebelumnya maka pengguna akan mendapatkn kontent dari web yang di server oleh web sever, untuk reverse proxy sendiri merupakan kebalikan dari proxy, jika proxy membuat delegasi jaringan 1 arah, maka reverse proxy adalah proses dimana suatu rquest yang masuk ke dalam sautu jaringan akan diarahkan ke service tertentu sebagai contoh 1 vps bisa memiliki 2 web dengan domain yabg berbeda, yang menjadi kunci utamanya adalah domain yang akan mengaksesS
